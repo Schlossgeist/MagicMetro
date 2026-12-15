@@ -1,6 +1,7 @@
 using Schlossgeist.MagicMetro;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
@@ -28,11 +29,14 @@ namespace MusicBeePlugin
             info.Type = PluginType.General;
             info.VersionMajor = 1;
             info.VersionMinor = 0;
-            info.Revision = 0;
+            info.Revision = 1;
             info.MinInterfaceVersion = 20;
             info.MinApiRevision = 25;
             info.ReceiveNotifications = ReceiveNotificationFlags.StartupOnly;
-            info.ConfigurationPanelHeight = 300;
+            using (var graphics = Graphics.FromHwnd(IntPtr.Zero))
+            {
+                info.ConfigurationPanelHeight = (int) (2.5f * graphics.DpiY);
+            }
 
             try
             {
@@ -84,6 +88,7 @@ namespace MusicBeePlugin
                 Panel mainPanel = (Panel) Panel.FromHandle(panelHandle);
 
                 configPanel = new ConfigPanel(musicBee, mainPanel.Width);
+                configPanel.Dock = DockStyle.Fill;
                 configPanel.reloadColors(magicMetro.colorDict);
                 configPanel.extractButtonCallbackObject = magicMetro.extractImages;
                 configPanel.customColorCallbackObject = magicMetro.onCustomColorChange;

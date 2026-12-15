@@ -45,8 +45,8 @@ namespace Schlossgeist.MagicMetro
             };
             configLinkLabel.LinkClicked += (sender, args) => configDirCallbackObject();
 
-            extractionListView.Columns[0].Width = extractionListView.Width / 2;
-            extractionListView.Columns[1].Width = extractionListView.Width / 2;
+            updateExtractionListViewColumnWidths();
+            extractionListView.SizeChanged += (sender, args) => updateExtractionListViewColumnWidths();
 
             #region ControlElementColors
 
@@ -200,6 +200,19 @@ namespace Schlossgeist.MagicMetro
 
                 extractionListView.Items.Add(item);
             }
+        }
+
+        private void updateExtractionListViewColumnWidths()
+        {
+            int availableWidth = extractionListView.ClientSize.Width;
+            if (availableWidth <= 0)
+            {
+                return;
+            }
+
+            int firstColumnWidth = availableWidth / 2;
+            extractionListView.Columns[0].Width = firstColumnWidth;
+            extractionListView.Columns[1].Width = availableWidth - firstColumnWidth;
         }
 
         private void listViewColumnWidthChanging(object sender, ColumnWidthChangingEventArgs e)
