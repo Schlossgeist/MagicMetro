@@ -15,12 +15,12 @@ on:
 
 jobs:
   build:
-    runs-on: windows-2019
+    runs-on: windows-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Restore dependencies
       run: nuget restore ${{github.workspace}}\MagicMetro.sln
-    - uses: microsoft/setup-msbuild@v2
+    - uses: microsoft/setup-msbuild@v3
     - name: Copy References
       run: |
           mkdir "D:\a\MagicMetro\MagicMetro\MagicMetro\bin\Release"
@@ -29,7 +29,7 @@ jobs:
     - name: Build
       run: msbuild ${{github.workspace}}\MagicMetro.sln /p:Configuration=Release
     - name: Upload  
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: MagicMetro
         path: ${{github.workspace}}\MagicMetro\bin\Release\merged\mb_MagicMetro.dll
