@@ -21,7 +21,7 @@ namespace Schlossgeist.MagicMetro
                     return type == typeof(Color);
                 }
 
-                public object? ReadYaml(IParser parser, Type type)
+                public object? ReadYaml(IParser parser, Type type, ObjectDeserializer rootDeserializer)
                 {
                     string raw = parser.Consume<Scalar>().Value;
                     raw = raw.Replace(" ", string.Empty).Trim('(', ')');
@@ -30,7 +30,7 @@ namespace Schlossgeist.MagicMetro
                     return new Color(Byte.Parse(numStrings[0]), Byte.Parse(numStrings[1]), Byte.Parse(numStrings[2]));
                 }
 
-                public void WriteYaml(IEmitter emitter, object? value, Type type)
+                public void WriteYaml(IEmitter emitter, object? value, Type type, ObjectSerializer serializer)
                 {
                     emitter.Emit(new MappingStart());
 

@@ -107,13 +107,13 @@
       <Version>10.0.22621.3233</Version>
     </PackageReference>
     <PackageReference Include="System.Drawing.Common">
-      <Version>8.0.3</Version>
+      <Version>11.0.1</Version>
     </PackageReference>
     <PackageReference Include="System.Memory">
-      <Version>4.5.5</Version>
+      <Version>4.6.3</Version>
     </PackageReference>
     <PackageReference Include="System.Runtime.CompilerServices.Unsafe">
-      <Version>6.0.0</Version>
+      <Version>6.1.2</Version>
     </PackageReference>
     <PackageReference Include="System.Runtime.InteropServices.WindowsRuntime">
       <Version>4.3.0</Version>
@@ -122,10 +122,10 @@
       <Version>5.0.0-preview.5.20278.1</Version>
     </PackageReference>
     <PackageReference Include="System.ValueTuple">
-      <Version>4.5.0</Version>
+      <Version>4.6.2</Version>
     </PackageReference>
     <PackageReference Include="YamlDotNet">
-      <Version>15.1.2</Version>
+      <Version>18.1.2</Version>
     </PackageReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
@@ -134,7 +134,7 @@
       if "$(ConfigurationName)"=="Release" (
         if not exist "$(TargetDir)merged" mkdir "$(TargetDir)merged"
 
-        "C:\Users\runneradmin\.nuget\packages\ilmerge\3.0.41\tools\net452\ILMerge.exe" "/out:$(TargetDir)merged\$(TargetFileName)" "$(TargetPath)" "$(TargetDir)YamlDotNet.dll")
+        "$(UserProfile)\.nuget\packages\ilmerge\3.0.41\tools\net452\ILMerge.exe" "/out:$(TargetDir)merged\$(TargetFileName)" "$(TargetPath)" "$(TargetDir)YamlDotNet.dll"
       )
     </PostBuildEvent>
   </PropertyGroup>

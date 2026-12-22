@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Windows;
 using YamlDotNet.Core;
 using YamlDotNet.Core.Events;
 using YamlDotNet.Serialization;
@@ -31,7 +30,7 @@ namespace Schlossgeist.MagicMetro
                                 return type == typeof(TextPosition);
                             }
 
-                            public object? ReadYaml(IParser parser, Type type)
+                            public object? ReadYaml(IParser parser, Type type, ObjectDeserializer rootDeserializer)
                             {
                                 string raw = parser.Consume<Scalar>().Value;
                                 char[] splitChars = { 'L', 'C' };
@@ -42,7 +41,7 @@ namespace Schlossgeist.MagicMetro
                                 return textPos;
                             }
 
-                            public void WriteYaml(IEmitter emitter, object? value, Type type)
+                            public void WriteYaml(IEmitter emitter, object? value, Type type, ObjectSerializer serializer)
                             {
                                 TextPosition textPosition = (TextPosition) value!;
 
